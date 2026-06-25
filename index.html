@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EscolarShop</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-logo">
+      <div class="nav-logo-icon"><i class="fas fa-graduation-cap"></i></div>
+      <span>EscolarShop</span>
+    </div>
+    <div class="nav-links">
+      <a href="#" class="nav-link active" data-section="inicio" onclick="showSection('inicio', this)">Inicio</a>
+      <a href="#" class="nav-link" data-section="productos" onclick="showSection('productos', this)">Productos</a>
+    </div>
+    <button class="cart-btn" onclick="toggleCart()">
+      <i class="fas fa-shopping-cart"></i>
+      <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+  </nav>
+
+  <!-- CART PANEL -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <div class="cart-panel" id="cartPanel">
+    <div class="cart-header">
+      <h3>Tu Carrito (<span id="cartCount">0</span>)</h3>
+      <button class="cart-close" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <p class="cart-empty">Tu carrito está vacío</p>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-subtotal">
+        <span>Subtotal</span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+      <button class="btn-finalizar">Finalizar Compra</button>
+    </div>
+  </div>
+
+  <!-- SECCIÓN INICIO -->
+  <section id="seccion-inicio" class="seccion active">
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-content animate-fade-up">
+        <div class="hero-badge"><i class="fas fa-star"></i> Temporada Escolar 2026</div>
+        <h1 class="hero-title">Todo lo que <span class="highlight">necesitas</span><br>para el <span class="highlight">cole</span></h1>
+        <p class="hero-desc">Descubrí nuestra colección de útiles escolares de la mejor calidad. Cuadernos, lápices, mochilas y mucho más para que este año escolar sea increíble.</p>
+        <div class="hero-buttons">
+          <button class="btn-primary" onclick="showSection('productos', document.querySelector('[data-section=productos]'))">Ver Productos <i class="fas fa-arrow-right"></i></button>
+          <button class="btn-secondary" onclick="showSection('productos', document.querySelector('[data-section=productos]'))">Ofertas Especiales</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong>500+</strong><span>Productos</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><strong>4.9<i class="fas fa-star" style="font-size:0.7em;color:#f59e0b"></i></strong><span>Calificación</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><strong>Envío</strong><span>Gratis +$50</span></div>
+        </div>
+      </div>
+      <div class="hero-image animate-fade-left">
+        <div class="hero-img-card">
+          <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=500&q=80" alt="Útiles escolares" />
+          <div class="hero-img-badge"><i class="fas fa-tag"></i> ¡Hasta 30% OFF!<br><small>En toda la tienda</small></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BENEFITS BAR -->
+    <div class="benefits-bar animate-fade-up-delay">
+      <div class="benefit"><i class="fas fa-truck"></i><div><strong>Envío Gratis</strong><span>En compras mayores a $50</span></div></div>
+      <div class="benefit"><i class="fas fa-shield-alt"></i><div><strong>Pago Seguro</strong><span>Transacciones protegidas</span></div></div>
+      <div class="benefit"><i class="fas fa-undo"></i><div><strong>Devoluciones</strong><span>30 días para devolver</span></div></div>
+      <div class="benefit"><i class="fas fa-headset"></i><div><strong>Soporte 24/7</strong><span>Siempre disponibles</span></div></div>
+    </div>
+
+    <!-- GRILLA DE CATEGORÍAS -->
+    <div class="section-block">
+      <div class="section-header animate-on-scroll">
+        <h2>Explora por Categoría</h2>
+        <p>Encontrá exactamente lo que buscás en nuestras categorías especializadas</p>
+      </div>
+      <div class="categories-grid animate-on-scroll">
+        <div class="cat-card" onclick="filterAndGoProducts('cuadernos')">
+          <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=600&q=80" alt="Cuadernos"/>
+          <div class="cat-info"><strong>Cuadernos</strong><span>85 productos</span></div>
+        </div>
+        <div class="cat-card" onclick="filterAndGoProducts('lapices')">
+          <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=600&q=80" alt="Lápices"/>
+          <div class="cat-info"><strong>Lápices y Plumas</strong><span>120 productos</span></div>
+        </div>
+        <div class="cat-card" onclick="filterAndGoProducts('mochilas')">
+          <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80" alt="Mochilas"/>
+          <div class="cat-info"><strong>Mochilas</strong><span>45 productos</span></div>
+        </div>
+        <div class="cat-card" onclick="filterAndGoProducts('arte')">
+          <img src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?w=600&q=80" alt="Arte"/>
+          <div class="cat-info"><strong>Arte y Manualidades</strong><span>95 productos</span></div>
+        </div>
+        <div class="cat-card" onclick="filterAndGoProducts('organizacion')">
+          <img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=600&q=80" alt="Organización"/>
+          <div class="cat-info"><strong>Organización</strong><span>60 productos</span></div>
+        </div>
+        <div class="cat-card" onclick="filterAndGoProducts('tecnologia')">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80" alt="Tecnología"/>
+          <div class="cat-info"><strong>Tecnología</strong><span>35 productos</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCTOS DESTACADOS -->
+    <div class="section-block">
+      <div class="section-header animate-on-scroll">
+        <h2>Productos Destacados</h2>
+        <p>Los favoritos de nuestros clientes, seleccionados especialmente para ti</p>
+      </div>
+      <div class="products-grid" id="featuredGrid"></div>
+    </div>
+
+    <!-- CTA BANNER -->
+    <div class="cta-banner animate-on-scroll">
+      <h2>¿Listo para el regreso a clases?</h2>
+      <p>Aprovechá nuestras ofertas especiales y equipá a tus hijos con todo lo necesario.</p>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <div class="nav-logo">
+            <div class="nav-logo-icon"><i class="fas fa-graduation-cap"></i></div>
+            <span>EscolarShop</span>
+          </div>
+          <p>Tu tienda de confianza para útiles escolares de la mejor calidad. Equipamos a estudiantes para el éxito desde 2020.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Categorías</h4>
+          <a href="#" onclick="filterAndGoProducts('cuadernos')">Cuadernos</a>
+          <a href="#" onclick="filterAndGoProducts('lapices')">Lápices y Plumas</a>
+          <a href="#" onclick="filterAndGoProducts('mochilas')">Mochilas</a>
+          <a href="#" onclick="filterAndGoProducts('arte')">Arte y Manualidades</a>
+          <a href="#" onclick="filterAndGoProducts('organizacion')">Organización</a>
+          <a href="#" onclick="filterAndGoProducts('tecnologia')">Tecnología</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contacto</h4>
+          <p><i class="fas fa-envelope"></i> info@escolarshop.com</p>
+          <p><i class="fas fa-phone"></i> +52 555 123 4567</p>
+          <p><i class="fas fa-map-marker-alt"></i> Ciudad de México, México</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 EscolarShop. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+
+  </section>
+
+  <!-- SECCIÓN PRODUCTOS -->
+  <section id="seccion-productos" class="seccion">
+
+    <div class="productos-header animate-fade-up">
+      <h1>Nuestros Productos</h1>
+      <p>Descubrí toda nuestra colección de útiles escolares</p>
+    </div>
+
+    <div class="productos-controls animate-fade-up">
+      <div class="search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Buscar productos..." oninput="filterProducts()" />
+      </div>
+      <div class="sort-buttons">
+        <button class="sort-btn" id="sortAsc" onclick="sortProducts('asc')"><i class="fas fa-sort-amount-up-alt"></i> Menor precio</button>
+        <button class="sort-btn" id="sortDesc" onclick="sortProducts('desc')">Mayor precio</button>
+      </div>
+    </div>
+
+    <div class="filter-pills animate-fade-up">
+      <button class="pill active" data-filter="todos" onclick="setFilter('todos', this)">Todos</button>
+      <button class="pill" data-filter="cuadernos" onclick="setFilter('cuadernos', this)">Cuadernos</button>
+      <button class="pill" data-filter="lapices" onclick="setFilter('lapices', this)">Lápices</button>
+      <button class="pill" data-filter="mochilas" onclick="setFilter('mochilas', this)">Mochilas</button>
+      <button class="pill" data-filter="arte" onclick="setFilter('arte', this)">Arte</button>
+      <button class="pill" data-filter="organizacion" onclick="setFilter('organizacion', this)">Organización</button>
+      <button class="pill" data-filter="tecnologia" onclick="setFilter('tecnologia', this)">Tecnología</button>
+    </div>
+
+    <div class="products-grid" id="productsGrid"></div>
+
+    <!-- FOOTER igual -->
+    <div class="cta-banner" style="margin-top:3rem;">
+      <h2>¿Listo para el regreso a clases?</h2>
+      <p>Aprovechá nuestras ofertas especiales y equipá a tus hijos con todo lo necesario.</p>
+    </div>
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <div class="nav-logo">
+            <div class="nav-logo-icon"><i class="fas fa-graduation-cap"></i></div>
+            <span>EscolarShop</span>
+          </div>
+          <p>Tu tienda de confianza para útiles escolares de la mejor calidad. Equipamos a estudiantes para el éxito desde 2020.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Categorías</h4>
+          <a href="#" onclick="filterAndGoProducts('cuadernos')">Cuadernos</a>
+          <a href="#" onclick="filterAndGoProducts('lapices')">Lápices y Plumas</a>
+          <a href="#" onclick="filterAndGoProducts('mochilas')">Mochilas</a>
+          <a href="#" onclick="filterAndGoProducts('arte')">Arte y Manualidades</a>
+          <a href="#" onclick="filterAndGoProducts('organizacion')">Organización</a>
+          <a href="#" onclick="filterAndGoProducts('tecnologia')">Tecnología</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contacto</h4>
+          <p><i class="fas fa-envelope"></i> info@escolarshop.com</p>
+          <p><i class="fas fa-phone"></i> +52 555 123 4567</p>
+          <p><i class="fas fa-map-marker-alt"></i> Ciudad de México, México</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 EscolarShop. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
